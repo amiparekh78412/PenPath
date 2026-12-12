@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | PenPath{% endblock %}
+{% block page_heading %}Security Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-welcome mb-4">
+    <div>
+        <span class="dashboard-eyebrow">OVERVIEW</span>
+        <h2>Welcome, {{ user.username }}</h2>
+
+        {% if is_admin %}
+            <p>Manage your security assessment platform and operations.</p>
+        {% elif is_tester %}
+            <p>Manage authorized assessments and review security findings.</p>
+        {% elif is_viewer %}
+            <p>View permitted assessment activity, findings and reports.</p>
+        {% else %}
+            <p>Welcome to your PenPath workspace.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="pp-card dashboard-stat">
+            <div class="stat-icon blue">
+                <i class="bi bi-clipboard-data"></i>
+            </div>
+            <span>Total Assessments</span>
+            <h3>{{ total_assessments }}</h3>
+            <small>Assessment records</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="pp-card dashboard-stat">
+            <div class="stat-icon cyan">
+                <i class="bi bi-bullseye"></i>
+            </div>
+            <span>Approved Targets</span>
+            <h3>{{ approved_targets }}</h3>
+            <small>Authorized assessment targets</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="pp-card dashboard-stat">
+            <div class="stat-icon orange">
+                <i class="bi bi-bug"></i>
+            </div>
+            <span>Total Findings</span>
+            <h3>{{ total_findings }}</h3>
+            <small>Recorded security findings</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="pp-card dashboard-stat">
+            <div class="stat-icon green">
+                <i class="bi bi-file-earmark-check"></i>
+            </div>
+            <span>Reports Generated</span>
+            <h3>{{ reports_generated }}</h3>
+            <small>Assessment reports</small>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-3">
+
+    <div class="col-12 col-xl-8">
+        <div class="pp-card dashboard-panel">
+            <div class="panel-heading">
+                <div>
+                    <h5>Assessment Activity</h5>
+                    <p>Overview of your assessment operations</p>
+                </div>
+                <i class="bi bi-activity"></i>
+            </div>
+
+            <div class="empty-state">
+                <i class="bi bi-shield-lock"></i>
+                <h6>No assessments yet</h6>
+                <p>Assessment activity will appear here once records are created.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+        <div class="pp-card dashboard-panel">
+            <div class="panel-heading">
+                <div>
+                    <h5>Workspace Information</h5>
+                    <p>Your account details</p>
+                </div>
+                <i class="bi bi-person-badge"></i>
+            </div>
+
+            <div class="workspace-info">
+                <div>
+                    <span>Username</span>
+                    <strong>{{ user.username }}</strong>
+                </div>
+
+                <div>
+                    <span>Account Role</span>
+                    <strong>{{ user.get_role_display }}</strong>
+                </div>
+
+                <div>
+                    <span>Account Status</span>
+                    <strong class="status-active">
+                        <i class="bi bi-circle-fill"></i> Active
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Workspace Access</span>
+                    <strong>
+                        {% if is_admin %}
+                            Full Access
+                        {% elif is_tester %}
+                            Assessment Operations
+                        {% elif is_viewer %}
+                            Read Only
+                        {% else %}
+                            Restricted
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

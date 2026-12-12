@@ -1,0 +1,222 @@
+
+{% extends "base.html" %}
+
+{% block title %}User Management | PenPath{% endblock %}
+{% block page_heading %}User Management{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="dashboard-welcome mb-4">
+    <div>
+        <span class="dashboard-eyebrow">ADMINISTRATION</span>
+        <h2>User Management</h2>
+        <p>Manage PenPath workspace accounts and their roles.</p>
+    </div>
+</div>
+
+<!-- Messages -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+<!-- CREATE USER -->
+<div class="pp-card dashboard-panel mb-4">
+
+    <div class="panel-heading mb-4">
+        <div>
+            <h5>Create New User</h5>
+            <p>Add a new member to the PenPath workspace.</p>
+        </div>
+        <i class="bi bi-person-plus"></i>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="row g-3">
+
+            {% for field in form %}
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <label class="form-label"
+                           for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="text-muted d-block mt-1">
+                            {{ field.help_text|safe }}
+                        </small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger mt-3">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+                <i class="bi bi-person-plus me-1"></i>
+                Create User
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- REGISTERED USERS -->
+<div class="pp-card dashboard-panel">
+
+    <div class="panel-heading mb-4">
+        <div>
+            <h5>Registered Users</h5>
+            <p>Total accounts: {{ total_users }}</p>
+        </div>
+        <i class="bi bi-people"></i>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Full Name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for account in users %}
+
+                    <tr>
+                        <td>
+                            <strong>{{ account.username }}</strong>
+                        </td>
+
+                        <td>
+                            {{ account.email|default:"—" }}
+                        </td>
+
+                        <td>
+                            {{ account.get_full_name|default:"—" }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ account.get_role_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if account.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if account.is_superuser or account.role == "ADMIN" %}
+
+                                <span class="text-muted small">
+                                    Protected
+                                </span>
+
+                            {% else %}
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <!-- Edit -->
+                                    <a href="{% url 'edit_user' account.id %}"
+                                       class="btn btn-sm btn-outline-primary"
+                                       title="Edit user">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <!-- Activate / Deactivate -->
+                                    <form method="POST"
+                                          action="{% url 'toggle_user_status' account.id %}">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm {% if account.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %}"
+                                                title="{% if account.is_active %}Deactivate{% else %}Activate{% endif %}"
+                                                onclick="return confirm('Change account status for {{ account.username }}?');">
+
+                                            {% if account.is_active %}
+                                                <i class="bi bi-person-slash"></i>
+                                            {% else %}
+                                                <i class="bi bi-person-check"></i>
+                                            {% endif %}
+
+                                        </button>
+                                    </form>
+
+                                    <!-- Delete -->
+                                    <form method="POST"
+                                          action="{% url 'delete_user' account.id %}">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger"
+                                                title="Delete user"
+                                                onclick="return confirm('Permanently delete {{ account.username }}? This cannot be undone.');">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            No users found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

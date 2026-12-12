@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit User | PenPath{% endblock %}
+{% block page_heading %}Edit User{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-welcome mb-4">
+    <div>
+        <span class="dashboard-eyebrow">ADMINISTRATION</span>
+        <h2>Edit User</h2>
+        <p>Update account details for {{ account.username }}.</p>
+    </div>
+</div>
+
+<div class="pp-card dashboard-panel">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="row g-3">
+            {% for field in form %}
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="text-danger small">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a href="{% url 'user_management' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Save Changes
+            </button>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

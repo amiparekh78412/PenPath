@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Workspace | PenPath{% endblock %}
+{% block page_heading %}Security Workspace{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-welcome mb-4">
+    <div>
+        <span class="dashboard-eyebrow">USER WORKSPACE</span>
+        <h2>Welcome, {{ user.username }}</h2>
+        <p>Your PenPath security assessment workspace.</p>
+    </div>
+</div>
+
+<div class="pp-card">
+    <h5>Workspace Access</h5>
+    <p>
+        Your account role is <strong>{{ user.get_role_display }}</strong>.
+    </p>
+
+    {% if user.role == "VIEWER" %}
+        <p>You have read-only workspace access.</p>
+    {% elif user.role == "TESTER" %}
+        <p>You can work with authorized security assessments.</p>
+    {% elif user.role == "ADMIN" or user.is_superuser %}
+        <p>You have administrative workspace access.</p>
+    {% endif %}
+
+    <a href="{% url 'dashboard' %}" class="btn btn-primary mt-3">
+        Return to Dashboard
+    </a>
+</div>
+
+{% endblock %}

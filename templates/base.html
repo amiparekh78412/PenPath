@@ -1,0 +1,359 @@
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}PenPath{% endblock %}</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- PenPath CSS -->
+    <link rel="stylesheet" href="{% static 'css/penpath.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+{% if user.is_authenticated %}
+
+<div class="app-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Brand -->
+        <div class="brand-area">
+            <img
+                src="{% static 'images/penpath-logo.webp' %}"
+                alt="PenPath Logo"
+                class="brand-logo"
+            >
+
+            <div class="brand-text">
+                <h4>PENPATH</h4>
+                <span>SECURITY FRAMEWORK</span>
+            </div>
+        </div>
+
+        {% if is_workspace %}
+
+            <!-- ================= WORKSPACE SIDEBAR ================= -->
+
+            <div class="sidebar-section">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <!-- Workspace Dashboard -->
+                <a
+                    href="{% url 'workspace' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'workspace' %}active{% endif %}"
+                >
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- Admin and Tester -->
+                {% if is_admin or is_tester %}
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Assessments</span>
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-bullseye"></i>
+                        <span>Scope Management</span>
+                    </a>
+
+                <!-- Viewer -->
+                {% elif is_viewer %}
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-shield-check"></i>
+                        <span>View Assessments</span>
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-bullseye"></i>
+                        <span>View Approved Scopes</span>
+                    </a>
+
+                {% endif %}
+
+                <!-- Findings -->
+                <a href="#" class="nav-link">
+                    <i class="bi bi-bug"></i>
+                    <span>
+                        {% if is_viewer %}
+                            View Findings
+                        {% else %}
+                            Findings
+                        {% endif %}
+                    </span>
+                </a>
+
+                <!-- Reports -->
+                <a href="#" class="nav-link">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>
+                        {% if is_viewer %}
+                            View Reports
+                        {% else %}
+                            Reports
+                        {% endif %}
+                    </span>
+                </a>
+
+            </nav>
+
+        {% else %}
+
+            <!-- ================= ADMIN PANEL SIDEBAR ================= -->
+
+            <div class="sidebar-section">ADMINISTRATION</div>
+
+            <nav class="sidebar-nav">
+
+                <!-- Admin Dashboard -->
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                >
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Admin Dashboard</span>
+                </a>
+
+                <!-- User Management -->
+                {% if is_admin %}
+                    <a
+                        href="{% url 'user_management' %}"
+                        class="nav-link {% if request.resolver_match.url_name == 'user_management' or request.resolver_match.url_name == 'edit_user' or request.resolver_match.url_name == 'toggle_user_status' or request.resolver_match.url_name == 'delete_user' %}active{% endif %}"
+                    >
+                        <i class="bi bi-people"></i>
+                        <span>User Management</span>
+                    </a>
+                {% endif %}
+
+                <!-- Assessment Management -->
+                <a href="#" class="nav-link">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Assessment Management</span>
+                </a>
+
+                <!-- Scope Management -->
+                <a href="#" class="nav-link">
+                    <i class="bi bi-bullseye"></i>
+                    <span>Scope Management</span>
+                </a>
+
+                <!-- Findings -->
+                <a href="#" class="nav-link">
+                    <i class="bi bi-bug"></i>
+                    <span>Findings</span>
+                </a>
+
+                <!-- Reports -->
+                <a href="#" class="nav-link">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+        {% endif %}
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-section">ACCOUNT</div>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Application -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <button
+                class="sidebar-toggle"
+                id="sidebarToggle"
+                type="button"
+                aria-label="Toggle navigation"
+            >
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar-heading">
+                <span class="topbar-label">
+                    {% if is_workspace %}
+                        USER WORKSPACE
+                    {% else %}
+                        SECURITY OPERATIONS
+                    {% endif %}
+                </span>
+
+                <h5>{% block page_heading %}Dashboard{% endblock %}</h5>
+            </div>
+
+            <div class="topbar-actions">
+
+                <!-- Interface Switcher -->
+
+                {% if is_workspace %}
+
+                    {% if is_admin %}
+                        <a
+                            href="{% url 'dashboard' %}"
+                            class="visit-site-btn"
+                            title="Return to Admin Panel"
+                        >
+                            <i class="bi bi-speedometer2"></i>
+                            <span>Admin Panel</span>
+                        </a>
+                    {% endif %}
+
+                {% else %}
+
+                    <a
+                        href="{% url 'workspace' %}"
+                        class="visit-site-btn"
+                        title="Open the user-facing workspace"
+                    >
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        <span>Visit Site</span>
+                    </a>
+
+                {% endif %}
+
+                <!-- Profile Dropdown -->
+                <div class="dropdown profile-dropdown">
+
+                    <button
+                        class="profile-trigger"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+
+                        <div class="user-details">
+                            <strong>{{ user.username }}</strong>
+                            <span>{{ user.get_role_display }}</span>
+                        </div>
+
+                        <div class="user-avatar">
+                            {{ user.username|first|upper }}
+                        </div>
+
+                        <i class="bi bi-chevron-down profile-chevron"></i>
+
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-end profile-menu">
+
+                        <div class="profile-menu-header">
+                            <strong>{{ user.username }}</strong>
+                            <span>{{ user.get_role_display }}</span>
+                        </div>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- Profile Management -->
+                        <a class="dropdown-item" href="#">
+                            <i class="bi bi-person-circle"></i>
+                            Profile Management
+                        </a>
+
+                        <!-- Theme Switcher -->
+                        <button
+                            class="dropdown-item theme-menu-item"
+                            type="button"
+                            id="themeToggle"
+                        >
+                            <i class="bi bi-sun" id="themeIcon"></i>
+                            <span id="themeLabel">Light Theme</span>
+                        </button>
+
+                        <!-- Account Settings -->
+                        <a class="dropdown-item" href="#">
+                            <i class="bi bi-gear"></i>
+                            Account Settings
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- Logout -->
+                        <form method="POST" action="{% url 'logout' %}">
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="dropdown-item logout-dropdown-item"
+                            >
+                                <i class="bi bi-box-arrow-right"></i>
+                                Logout
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Page Content -->
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            PenPath &copy; 2026 | Automated Security Assessment Framework
+        </footer>
+
+    </main>
+
+</div>
+
+{% else %}
+
+<!-- Public / Unauthenticated Pages -->
+<main class="public-page">
+    {% block public_content %}{% endblock %}
+</main>
+
+{% endif %}
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- PenPath JavaScript -->
+<script src="{% static 'js/penpath.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>
