@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Assessments | PenPath{% endblock %}
+{% block page_heading %}Assessments{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-welcome mb-4">
+    <div>
+        <span class="dashboard-eyebrow">SECURITY OPERATIONS</span>
+        <h2>Assessment Management</h2>
+        <p>Manage and monitor authorized security assessments.</p>
+    </div>
+
+    {% if is_admin %}
+    <a href="{% url 'assessment_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>
+        Create Assessment
+    </a>
+    {% endif %}
+</div>
+
+<div class="pp-card dashboard-panel">
+
+    <div class="panel-heading mb-4">
+        <div>
+            <h5>Assessment Register</h5>
+            <p>Available assessments based on your account permissions.</p>
+        </div>
+        <i class="bi bi-shield-check"></i>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Assessment</th>
+                    <th>Created By</th>
+                    <th>Assigned Tester</th>
+                    <th>Status</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for assessment in assessments %}
+                <tr>
+                    <td>
+                        <strong>{{ assessment.title }}</strong>
+                        <div class="small text-muted">
+                            {{ assessment.description|truncatechars:65 }}
+                        </div>
+                    </td>
+
+                    <td>{{ assessment.created_by.username }}</td>
+
+                    <td>
+                        {% if assessment.assigned_to %}
+                            {{ assessment.assigned_to.username }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="badge bg-info text-dark">
+                            {{ assessment.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>{{ assessment.start_date|default:"—" }}</td>
+
+                    <td>{{ assessment.end_date|default:"—" }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        No assessments are currently available.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

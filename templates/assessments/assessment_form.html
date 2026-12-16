@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | PenPath{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-welcome mb-4">
+    <div>
+        <span class="dashboard-eyebrow">SECURITY OPERATIONS</span>
+        <h2>{{ page_title }}</h2>
+        <p>Create and assign a new security assessment.</p>
+    </div>
+</div>
+
+<div class="pp-card dashboard-panel">
+
+    <div class="panel-heading mb-4">
+        <div>
+            <h5>Assessment Information</h5>
+            <p>Provide the assessment details below.</p>
+        </div>
+        <i class="bi bi-clipboard-check"></i>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="row g-4">
+
+            {% for field in form %}
+                <div class="col-12 {% if field.name == 'description' or field.name == 'objectives' %}col-xl-12{% else %}col-md-6{% endif %}">
+
+                    <label class="form-label" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="pp-field-help">
+                            {{ field.help_text|safe }}
+                        </div>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="pp-field-errors">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="mt-4 d-flex justify-content-end gap-2">
+
+            <a href="{% url 'assessment_list' %}"
+               class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle me-1"></i>
+                Create Assessment
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

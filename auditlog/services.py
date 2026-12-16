@@ -11,12 +11,13 @@ def record_audit_event(
 ):
     """
     Record an important action performed in PenPath.
+    Safely handles requests without request.user.
     """
 
-    actor = None
+    actor = getattr(request, "user", None)
 
-    if request.user.is_authenticated:
-        actor = request.user
+    if actor is not None and not actor.is_authenticated:
+        actor = None
 
     target_type = ""
     target_id = ""
