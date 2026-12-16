@@ -28,9 +28,11 @@
         <p>You have administrative workspace access.</p>
     {% endif %}
 
-    <a href="{% url 'dashboard' %}" class="btn btn-primary mt-3">
+    {% if is_admin %}
+    <a href="{% url 'dashboard' %}" class="btn btn-primary">
         Return to Dashboard
     </a>
+{% endif %}
 </div>
 
 {% endblock %}

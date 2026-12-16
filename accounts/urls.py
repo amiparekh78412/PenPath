@@ -49,4 +49,10 @@ urlpatterns = [
         views.delete_user,
         name="delete_user"
     ),
+
+    path(
+        "profile/",
+        views.profile_management,
+        name="profile_management"
+    ),
 ]

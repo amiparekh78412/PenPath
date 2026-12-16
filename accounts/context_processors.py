@@ -16,9 +16,19 @@ def penpath_context(request):
 
     current_url = getattr(request.resolver_match, "url_name", None)
 
+    # Admin keeps the Admin Panel layout on profile management.
+    # Testers and Viewers use the Workspace layout.
+    is_workspace = (
+        current_url == "workspace"
+        or (
+            current_url == "profile_management"
+            and not is_admin
+        )
+    )
+
     return {
         "is_admin": is_admin,
         "is_tester": is_tester,
         "is_viewer": is_viewer,
-        "is_workspace": current_url == "workspace",
+        "is_workspace": is_workspace,
     }

@@ -660,3 +660,80 @@ html[data-theme="light"] .app-footer {
         display: none;
     }
 }
+
+
+/* Django password help instructions */
+.form-text,
+.helptext,
+.help-text {
+    color: #aabbd0 !important;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    display: block;
+    margin-top: 6px;
+}
+
+/* Password validation error messages */
+ul.errorlist {
+    color: #ff6b7a;
+    font-size: 0.85rem;
+    padding-left: 20px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+ul.errorlist li {
+    color: #ff6b7a;
+}
+
+/* Password field instruction spacing */
+input[name="password1"] ~ .form-text,
+input[name="password2"] ~ .form-text {
+    margin-bottom: 8px;
+}
+
+
+/* ========================================
+   USER MANAGEMENT - FORM HELP TEXT
+======================================== */
+
+.pp-field-help {
+    display: block;
+    color: #aabbd0 !important;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.pp-field-help ul {
+    padding-left: 18px;
+    margin: 5px 0 0;
+}
+
+.pp-field-help li {
+    color: #aabbd0 !important;
+    margin-bottom: 4px;
+}
+
+/* Field validation errors */
+.pp-field-errors {
+    color: #ff7b89;
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+.pp-field-errors ul {
+    padding-left: 18px;
+    margin-bottom: 0;
+}
+
+.pp-field-errors li {
+    color: #ff7b89 !important;
+    margin-bottom: 4px;
+}
+
+/* Highlight invalid fields */
+.pp-field-errors ~ input,
+.pp-field-errors ~ select {
+    border-color: #ff7b89;
+}

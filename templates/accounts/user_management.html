@@ -41,7 +41,7 @@
     <form method="POST">
         {% csrf_token %}
 
-        <div class="row g-3">
+        <div class="row g-4">
 
             {% for field in form %}
                 <div class="col-12 col-md-6 col-xl-4">
@@ -53,14 +53,16 @@
 
                     {{ field }}
 
+                    <!-- Field Instructions -->
                     {% if field.help_text %}
-                        <small class="text-muted d-block mt-1">
+                        <div class="pp-field-help">
                             {{ field.help_text|safe }}
-                        </small>
+                        </div>
                     {% endif %}
 
+                    <!-- Field Validation Errors -->
                     {% if field.errors %}
-                        <div class="text-danger small mt-1">
+                        <div class="pp-field-errors">
                             {{ field.errors }}
                         </div>
                     {% endif %}
@@ -70,12 +72,14 @@
 
         </div>
 
+        <!-- General Form Errors -->
         {% if form.non_field_errors %}
             <div class="alert alert-danger mt-3">
                 {{ form.non_field_errors }}
             </div>
         {% endif %}
 
+        <!-- Submit Button -->
         <div class="d-flex justify-content-end mt-4">
             <button type="submit" class="btn btn-primary px-4">
                 <i class="bi bi-person-plus me-1"></i>
